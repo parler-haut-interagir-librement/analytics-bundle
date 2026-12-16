@@ -6,6 +6,28 @@ All notable changes to `phil/analytics-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-16
+
+### Added
+
+- [Legal framework](doc/legal-framework.md): the counters do not fall under section 23 of the Québec Act and its
+  regulation on anonymization, since nothing personal is collected to make them; `counts()`, not masked, is published
+  only through `SmallNumberSuppression`; the client address comes from `Request::getClientIp()` and the trusted proxies,
+  never from a raw `X-Forwarded-For`; the period of `ForgottenSalt` covers the hourly to monthly rotations of other
+  tools.
+
+### Changed
+
+- Requires `phil/ddd-bundle` 0.4, the minor version published on 2026-12-15, and no earlier one.
+
+### Security
+
+- Requires `symfony/http-foundation` 8.2.2: the security releases of Symfony of 2026-12-16 fix the advisories on the
+  earlier versions, which are no longer accepted. The advisories fixed: `symfony/http-foundation` `CVE-2026-149603`
+  (high), `CVE-2026-149628` (high), `CVE-2026-151726` (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`,
+  `CVE-2026-151222` and `CVE-2026-150267`.
+- Requires `phil/ddd-bundle` 0.4.1-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.2.4-alpha - 2026-12-08
 
 ### Security

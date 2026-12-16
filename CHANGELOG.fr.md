@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=cb908878d47174f910262e156aac3898b7dbaee039d7c6d754c17e87498f4b63 -->
+<!-- phil-dev source-sha256=912752f2f40e4d5674d883d6185dc0d8fa4156c6a196c122677ade5f217799aa -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,7 +7,30 @@ Tous les changements notables de `phil/analytics-bundle` sont consignés dans ce
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-16
+
+### Ajouté
+
+- [Cadre légal](doc/fr/legal-framework.md) : les compteurs ne relèvent pas de l'article 23 de la loi québécoise et de
+  son règlement sur l'anonymisation, puisque rien de personnel n'est recueilli pour les faire ; `counts()`, non masqué,
+  ne se publie que par `SmallNumberSuppression` ; l'adresse du client vient de `Request::getClientIp()` et des
+  mandataires de confiance, jamais d'un `X-Forwarded-For` brut ; la période de `ForgottenSalt` couvre les rotations de
+  l'heure au mois des autres outils.
+
+### Modifié
+
+- Exige `phil/ddd-bundle` 0.4, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `symfony/http-foundation` en 8.2.2 : les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur
+  les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/http-foundation` `CVE-2026-149603`
+  (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`,
+  `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267`.
+- Exige `phil/ddd-bundle` 0.4.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+
+## 0.2.4-alpha - 2026-12-08
 
 ### Sécurité
 
