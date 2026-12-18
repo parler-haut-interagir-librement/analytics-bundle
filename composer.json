@@ -18,9 +18,10 @@
         "ext-sodium": "*",
         "ext-uri": "*",
         "phil/bot-detection-bundle": "^0.1@dev",
-        "phil/ddd-bundle": "^0.4.1@dev",
+        "phil/ddd": "^0.1@dev",
+        "phil/ddd-bundle": "^0.5@dev",
         "phil/ip-anonymizer": "^0.1.1@dev",
-        "phil/rate-limit": "^0.1@dev",
+        "phil/rate-limit": "^0.1.3@dev",
         "psr/cache": "^3.0",
         "psr/clock": "^1.0",
         "symfony/config": "^8.2",
@@ -47,6 +48,9 @@
         "symfony/routing": "^8.2.2",
         "symfony/scheduler": "^8.2"
     },
+    "conflict": {
+        "symfony/routing": "<8.2.2"
+    },
     "suggest": {
         "doctrine/dbal": "To keep the counters in two tables of a Doctrine connection, the default store",
         "doctrine/orm": "To add the counter tables to the schema the ORM generates",
@@ -71,7 +75,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.4.x-dev"
         }
     }
 }
